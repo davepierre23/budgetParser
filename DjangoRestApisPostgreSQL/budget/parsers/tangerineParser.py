@@ -14,7 +14,7 @@ directory = "/Users/davepierre/Documents/Projects/budgetParser/data"
 DATE='Transaction date'
 AMOUNT='Amount'
 TANGERINE_SHEET='Money-Back Credit Card'
-TANGERINE_SHEET2='5360 xxxx  xxxx 1480'
+TANGERINE_SHEET2='5360 xxxx  xxxx 7921'
 OUTPUT_DIRECTORY=''
 COMBINED_SHEET= 'combined_Tangerine.csv'
 DESCRIPTION = 'Name'
@@ -114,6 +114,6 @@ def convertToModels(df):
     return new_df
 
 if __name__ == "__main__":
-    print(parse(directory+"/5360 xxxx  xxxx 1480 (5).CSV"))
+    print(parse(directory+"/5360 xxxx  xxxx 7921.CSV"))
     
 

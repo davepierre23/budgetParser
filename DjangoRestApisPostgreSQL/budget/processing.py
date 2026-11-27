@@ -4,8 +4,8 @@ from config import DATA_DIR, WORK_FILE, MODEL_DATE, YEAR ,MODEL_DESCRIPTION, MOD
 from categorizer import Categorizer
 from parsers.ml_model import train_model, predict_unknowns
 from parsers import (
+    americianExpressCsvParser,
     scotiaParser,
-    americianExpressParser,
     simpliCreditParser,
     CBSAPayHistory,
     tangerineParser,
@@ -21,7 +21,7 @@ from state_manager import update_last_download, should_import, get_new_transacti
 def load_parsers():
     return [
         scotiaParser,
-        americianExpressParser,
+        americianExpressCsvParser,
         simpliCreditParser,
         CBSAPayHistory,
         tangerineParser,

@@ -160,7 +160,7 @@ def createRow(row,ws,transactonDescriptCol) :
     return None
 # xls is americianEpress
 def canParse(full_path):
-    return "Summary"  in full_path
+    return "Summary"  in full_path or "activity" in full_path
 
 def parseByMonth(name=""):
     

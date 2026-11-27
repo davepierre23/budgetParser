@@ -25,6 +25,7 @@ IGNORES = [
 ]
 
 def canParse(full_path: str) -> bool:
+    
     return full_path.endswith(".csv") and "statement" in full_path
 
 

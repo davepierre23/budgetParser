@@ -145,7 +145,8 @@ def convertToModels(df):
 
     # Remove rows where the 'Amount' column has NaN
     cleaned_df = new_df.dropna(subset=[MODEL_AMOUNT])
-    
+
+    #expenses are negatives
     cleaned_df[MODEL_AMOUNT] = cleaned_df[MODEL_AMOUNT] * -1
     
 

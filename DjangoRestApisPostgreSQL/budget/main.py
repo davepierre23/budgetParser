@@ -33,6 +33,10 @@ def main():
     # Process input transaction files
     df = process_files()
 
+    if df.empty:
+        print("No data to process.")
+        return
+
     # Rule-based categorization
     cat = Categorizer(categories, CATEGORY_FILE)
     df = cat.apply(df, MODEL_CLEAN_DESCRIPT, MODEL_CATEGORY)

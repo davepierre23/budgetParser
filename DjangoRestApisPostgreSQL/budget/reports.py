@@ -3,6 +3,9 @@ import pandas as pd
 import logging as log
 import calendar
 from config import EXPORT_DIR, MODEL_DATE, MODEL_AMOUNT, MODEL_DESCRIPTION, MODEL_CATEGORY, MODEL_ORIGIN, WORK_FILE, YEAR
+        
+from openpyxl.styles import Alignment
+from openpyxl.utils import get_column_letter
 
 log.basicConfig(format="%(message)s", level=log.INFO)
 
@@ -171,12 +174,10 @@ class FinancialReport:
         pivot_df = self.metrics["monthly_expense_by_category"].unstack().fillna(0).abs().T
         pivot_df.to_excel(filepath)
         log.info(f"✅ Monthly expense by category saved to {filepath}")
-
-    
+        
     def save_monthly_expenses_by_description(
-    self, file_name="monthly_expense_by_description.xlsx"
-):
-        """Pivot monthly expenses by description and save to Excel."""
+        self, file_name="monthly_expense_by_description.xlsx"
+    ):
         filepath = os.path.join(EXPORT_DIR, file_name)
 
         pivot_df = (
@@ -186,8 +187,30 @@ class FinancialReport:
                 .T
         )
 
-        pivot_df.to_excel(filepath)
+        with pd.ExcelWriter(filepath, engine="openpyxl") as writer:
+            pivot_df.to_excel(writer, sheet_name="Expenses")
+            ws = writer.sheets["Expenses"]
+
+            # Freeze header row + index column
+            ws.freeze_panes = "B2"
+
+            # 👇 Wrap INDEX (Description) column = column A
+            ws.column_dimensions["A"].width = 45
+            for row in range(2, ws.max_row + 1):
+                ws[f"A{row}"].alignment = Alignment(
+                    wrap_text=True, vertical="top"
+                )
+
+            # Auto-size numeric columns (B → end)
+            for col_idx, col_name in enumerate(pivot_df.columns, start=2):
+                max_len = max(
+                    pivot_df[col_name].astype(str).map(len).max(),
+                    len(str(col_name))
+                )
+                ws.column_dimensions[get_column_letter(col_idx)].width = max_len + 2
+
         log.info(f"✅ Monthly expense by description saved to {filepath}")
+
 
     def save_monthly_income_by_description(
         self, file_name="monthly_income_by_description.xlsx"
